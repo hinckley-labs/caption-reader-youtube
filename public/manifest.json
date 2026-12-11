@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "Caption Reader for YouTube",
+  "short_name": "Caption Reader",
+  "description": "Read any YouTube video's captions as a clean, searchable transcript. Skim it, jump to any line, copy or download it.",
+  "version": "1.0.0",
+  "minimum_chrome_version": "111",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Caption Reader for YouTube",
+    "default_popup": "popup/index.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "permissions": ["storage"],
+  "content_scripts": [
+    {
+      "matches": ["*://www.youtube.com/*"],
+      "js": ["content/page-hook.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["*://www.youtube.com/*"],
+      "js": ["content/content.js"],
+      "css": ["content/reader.css"],
+      "run_at": "document_start"
+    }
+  ]
+}

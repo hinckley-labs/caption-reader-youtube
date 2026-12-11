@@ -1,0 +1,21 @@
+{
+  "name": "caption-reader-for-youtube",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Chrome extension that shows a YouTube video's captions as an easy-to-skim transcript.",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/build.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "zip": "npm run build && node scripts/zip.mjs",
+    "icons": "node scripts/icons.mjs"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.280",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.10",
+    "vitest": "^2.1.4"
+  }
+}

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Caption Reader for YouTube</title>
+    <link rel="stylesheet" href="./popup.css" />
+  </head>
+  <body>
+    <header>
+      <img src="/icons/icon32.png" width="24" height="24" alt="" />
+      <h1>Caption Reader</h1>
+    </header>
+
+    <p id="status" class="status">…</p>
+    <button id="open-reader" class="primary" type="button" hidden>Open reading view</button>
+
+    <section>
+      <label class="row">
+        <span>Show transcript on videos</span>
+        <span class="switch"><input type="checkbox" id="enabled" /><span></span></span>
+      </label>
+      <label class="row">
+        <span>Show timestamps</span>
+        <span class="switch"><input type="checkbox" id="timestamps" /><span></span></span>
+      </label>
+      <label class="row">
+        <span>Follow along as the video plays</span>
+        <span class="switch"><input type="checkbox" id="follow" /><span></span></span>
+      </label>
+      <label class="row">
+        <span>Hide sound tags like [Music]</span>
+        <span class="switch"><input type="checkbox" id="hideSoundTags" /><span></span></span>
+      </label>
+      <div class="row">
+        <span>Text size</span>
+        <div class="segmented" id="textSize" role="radiogroup" aria-label="Text size">
+          <button type="button" data-value="small" role="radio">S</button>
+          <button type="button" data-value="medium" role="radio">M</button>
+          <button type="button" data-value="large" role="radio">L</button>
+        </div>
+      </div>
+    </section>
+
+    <footer>Tip: click any line to jump the video there.</footer>
+    <script type="module" src="./popup.ts"></script>
+  </body>
+</html>
