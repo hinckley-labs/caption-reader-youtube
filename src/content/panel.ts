@@ -392,7 +392,17 @@ export class TranscriptPanel {
     const top = rect.top - bodyRect.top;
     const height = this.body.clientHeight;
     if (onlyIfNeeded && top > height * 0.12 && rect.bottom - bodyRect.top < height * 0.7) return;
-    this.body.scrollTo({ top: this.body.scrollTop + top - height * 0.3, behavior: 'smooth' });
+    let target = this.body.scrollTop + top - height * 0.3;
+    // Show the paragraph from its start, just below any sticky chapter heading, when the line still fits.
+    const para = cue.closest<HTMLElement>('.ytcr-para');
+    if (para) {
+      const heading = para.parentElement?.querySelector<HTMLElement>('.ytcr-chapter')?.offsetHeight ?? 0;
+      const paraTop = this.body.scrollTop + para.getBoundingClientRect().top - bodyRect.top - heading;
+      if (paraTop < target && rect.bottom - bodyRect.top - (paraTop - this.body.scrollTop) < height * 0.85) {
+        target = paraTop;
+      }
+    }
+    this.body.scrollTo({ top: target, behavior: 'smooth' });
   }
 
   private onUserScroll() {

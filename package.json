@@ -11,7 +11,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "zip": "npm run build && node scripts/zip.mjs",
-    "icons": "node scripts/icons.mjs"
+    "icons": "node scripts/icons.mjs",
+    "store-images": "node scripts/store-images.mjs"
   },
   "devDependencies": {
     "@types/chrome": "^0.0.280",

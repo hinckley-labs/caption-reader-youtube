@@ -1,0 +1,132 @@
+<!doctype html>
+<!-- A stand-in watch page that runs the real built content script on sample captions.
+     Served at /watch by scripts/store-images.mjs. Query params:
+     mode=panel|page  t=seconds  search=text  reader=1  notimes=1  theme=dark -->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  html {
+    --yt-spec-base-background: #fff; --yt-spec-text-primary: #0f0f0f; --yt-spec-text-secondary: #606060;
+    --yt-spec-10-percent-layer: rgba(0,0,0,.1); --yt-spec-badge-chip-background: rgba(0,0,0,.05);
+    --yt-spec-call-to-action: #2563eb; --yt-spec-touch-response: rgba(0,0,0,.07);
+  }
+  html.dark {
+    --yt-spec-base-background: #18181b; --yt-spec-text-primary: #f4f4f5; --yt-spec-text-secondary: #a1a1aa;
+    --yt-spec-10-percent-layer: rgba(255,255,255,.14); --yt-spec-badge-chip-background: rgba(255,255,255,.08);
+    --yt-spec-call-to-action: #60a5fa; --yt-spec-touch-response: rgba(255,255,255,.12);
+  }
+  html, body { margin: 0; height: 100%; background: transparent; overflow: hidden; }
+  body { font-family: -apple-system, 'SF Pro Text', Roboto, system-ui, sans-serif; }
+  ytd-watch-flexy { display: flex; height: 100%; }
+  #primary { flex: 1; padding: 24px; }
+  #secondary { width: 100%; }
+  .panel-mode #primary { display: none; }
+  .panel-mode .ytcr-panel { height: 100vh; max-height: 100vh !important; margin: 0; }
+  .page-mode #secondary { width: 400px; padding: 24px 24px 0 0; }
+  #movie_player { aspect-ratio: 16/9; border-radius: 14px; background: linear-gradient(180deg,#e9d5b7,#c9a77c); }
+  .bar { height: 22px; margin: 16px 0 10px; width: 70%; border-radius: 6px; background: #e4e4e7; }
+  .bar.short { width: 40%; height: 14px; }
+  /* Screenshots are stills: no animations, and scrolling lands at once. */
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+</style>
+<link rel="stylesheet" href="/content/reader.css">
+<script>
+  const q = new URLSearchParams(location.search);
+  if (q.get('theme') === 'dark') document.documentElement.classList.add('dark');
+  const scrollTo = Element.prototype.scrollTo;
+  Element.prototype.scrollTo = function (o) { return scrollTo.call(this, { ...o, behavior: 'instant' }); };
+  const settings = { timestamps: !q.get('notimes'), textSize: q.get('size') || 'medium' };
+  window.chrome = {
+    storage: { sync: { get: async () => ({ settings }), set: async () => {} }, onChanged: { addListener() {} } },
+    runtime: { onMessage: { addListener() {} } },
+  };
+</script>
+</head>
+<body>
+<ytd-watch-flexy>
+  <div id="primary">
+    <div id="player-container-outer"><div id="movie_player"><video></video></div></div>
+    <div id="below"><ytd-watch-metadata><div class="bar"></div><div class="bar short"></div></ytd-watch-metadata></div>
+  </div>
+  <div id="secondary"><div id="secondary-inner"></div></div>
+</ytd-watch-flexy>
+<script src="/content/content.js"></script>
+<script>
+document.body.classList.add((q.get('mode') || 'panel') + '-mode');
+const LINES = [
+  [0, "Hey everyone, welcome back to the kitchen."],
+  [3, "Today we're making a simple sourdough loaf,"],
+  [6, "and I promise it's easier than it looks."],
+  [10, "If you've ever been put off by all the rules, this one's for you."],
+  [15, "We'll cover the starter, the dough, and the bake."],
+  [21, "I'll also share the three mistakes I made when I started."],
+  [27, "So grab a bowl, and let's get going."],
+  [65, "First, your starter needs to be active."],
+  [69, "Feed it about four to six hours before you mix."],
+  [74, "Equal parts flour and water by weight works well."],
+  [79, "You want it bubbly and roughly doubled in size."],
+  [84, "A quick test: drop a spoonful in water."],
+  [88, "If it floats, it's ready to use."],
+  [93, "If it sinks, give it another hour somewhere warm."],
+  [100, ">> What if my starter smells like nail polish?"],
+  [104, ">> That just means it's hungry. Feed it twice a day for a couple of days."],
+  [112, "Keep it on the counter, not in the fridge, while you're reviving it."],
+  [160, "Now for the dough."],
+  [163, "Mix 500 grams of bread flour with 350 grams of water."],
+  [169, "Let that rest for thirty minutes before adding anything else."],
+  [174, "This rest is called the autolyse, and it makes the dough easier to work."],
+  [181, "Then add 100 grams of starter and 10 grams of salt."],
+  [187, "Squeeze it all together with wet hands until there are no dry bits."],
+  [194, "It will feel shaggy and sticky. That's normal."],
+  [200, "Don't be tempted to add more flour."],
+  [205, "Cover the bowl and leave it for half an hour."],
+  [260, "Instead of kneading, we use stretch and folds."],
+  [265, "Grab one side of the dough, stretch it up, and fold it over."],
+  [271, "Turn the bowl a quarter and repeat four times."],
+  [276, "Do a set every thirty minutes for the first two hours."],
+  [282, "You'll notice the dough getting smoother and stronger each time."],
+  [289, "After that, let it rise until it's grown by about half."],
+  [295, "In a warm kitchen that's four to five hours. In a cool one, longer."],
+  [302, "Watch the dough, not the clock."],
+  [360, "Time to shape."],
+  [363, "Tip the dough onto a lightly floured counter."],
+  [368, "Fold the edges into the middle, then flip it over."],
+  [373, "Drag it toward you to build tension on the surface."],
+  [379, "Put it seam side up in a floured basket, and into the fridge overnight."],
+  [386, "The next morning, heat your oven to 250 degrees with a Dutch oven inside."],
+  [393, "Score the top with a sharp blade, and bake with the lid on for 20 minutes."],
+  [400, "Then lid off for another 20 to 25 minutes, until it's deep brown."],
+  [407, "Let it cool for at least an hour before you cut it."],
+  [412, "I know, that's the hardest part."],
+  [416, "Thanks for watching, and happy baking!"],
+];
+const events = LINES.map(([s, text], i) => ({ tStartMs: s * 1000, dDurationMs: ((LINES[i + 1]?.[0] ?? s + 4) - s) * 1000, segs: [{ utf8: text }] }));
+const post = (m) => window.postMessage({ source: 'ytcr-page', ...m }, location.origin);
+setTimeout(() => {
+  post({ type: 'captions', videoId: 'abcdefghijk', languageCode: 'en', kind: '', translated: false, body: JSON.stringify({ events }) });
+  post({
+    type: 'video', videoId: 'abcdefghijk', title: 'Easy Sourdough Bread for Beginners', author: 'Home Kitchen', lengthSeconds: 420, captionsOn: true,
+    description: 'My go-to loaf.\n\n0:00 Why sourdough?\n1:05 Feeding your starter\n2:40 Mixing the dough\n4:20 Stretch and fold\n6:00 Shaping and baking',
+    tracks: [
+      { languageCode: 'en', kind: '', name: 'English', vssId: '.en', baseUrl: 'x' },
+      { languageCode: 'en', kind: 'asr', name: 'English (auto-generated)', vssId: 'a.en', baseUrl: 'x' },
+      { languageCode: 'es', kind: '', name: 'Spanish', vssId: '.es', baseUrl: 'x' },
+    ],
+  });
+  setTimeout(() => {
+    const video = document.querySelector('video');
+    Object.defineProperty(video, 'currentTime', { get: () => Number(q.get('t') || 0) });
+    video.dispatchEvent(new Event('timeupdate'));
+    const panel = document.querySelector('.ytcr-panel');
+    if (q.get('search')) {
+      const input = panel.querySelector('.ytcr-search-input');
+      input.value = q.get('search');
+      input.dispatchEvent(new Event('input'));
+    }
+    if (q.get('reader')) panel.querySelector('.ytcr-header-actions .ytcr-icon-button').click();
+  }, 300);
+}, 100);
+</script>
+</body>
+</html>
