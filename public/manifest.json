@@ -4,6 +4,7 @@
   "short_name": "Caption Reader",
   "description": "Read any YouTube video's captions as a clean, searchable transcript. Skim it, jump to any line, copy or download it.",
   "version": "1.0.0",
+  "author": "Hinckley Labs",
   "minimum_chrome_version": "111",
   "icons": {
     "16": "icons/icon16.png",

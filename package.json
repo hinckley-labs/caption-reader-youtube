@@ -2,6 +2,7 @@
   "name": "caption-reader-for-youtube",
   "version": "1.0.0",
   "private": true,
+  "author": "Hinckley Labs",
   "description": "Chrome extension that shows a YouTube video's captions as an easy-to-skim transcript.",
   "type": "module",
   "scripts": {

@@ -1,5 +1,7 @@
 # Caption Reader for YouTube
 
+Built by **Hinckley Labs**.
+
 Chrome extension (Manifest V3) that shows a YouTube video's captions as a clean,
 easy-to-skim transcript next to the player, so you can read a video instead of watching it.
 
