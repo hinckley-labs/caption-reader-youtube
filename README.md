@@ -50,6 +50,8 @@ src/content/       page-hook.ts (runs in YouTube's page), index.ts (content scri
 src/engine/        transcript.ts (captions -> paragraphs, chapters, export), tracks.ts
 src/popup/         toolbar popup
 src/shared/        messages, settings, YouTube helpers
-scripts/           build, packaging and icons
+scripts/           build, packaging, icons and store images
+store/            Chrome Web Store listing text (listing.md) and images
+docs/             website and privacy policy (GitHub Pages)
 tests/             unit tests
 ```

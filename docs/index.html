@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Caption Reader for YouTube</title>
+    <meta name="description" content="A free Chrome extension that shows any YouTube video's captions as a clean, searchable transcript next to the player." />
+    <link rel="icon" href="images/favicon.png" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="site">
+        <a class="brand" href="./"><img src="images/icon.png" alt="" />Caption Reader for YouTube</a>
+        <nav><a href="#updates">Updates</a><a href="privacy.html">Privacy</a></nav>
+      </header>
+
+      <main>
+        <section class="hero">
+          <h1>Read the video <em>instead of watching it.</em></h1>
+          <p>A free Chrome extension that shows any YouTube video's captions as a clean, searchable transcript right beside the player. Skim it in a minute, then get on with your day.</p>
+          <!-- When the listing is live: set href to the Chrome Web Store URL, remove aria-disabled, and change the text to "Add to Chrome". -->
+          <a class="button" href="#" aria-disabled="true">Coming soon to the Chrome Web Store</a>
+          <span class="note">Free, with no account needed</span>
+        </section>
+
+        <img class="shot" src="images/hero.jpg" alt="A video next to the transcript panel, with the line being spoken highlighted." />
+
+        <section class="features">
+          <div class="feature">
+            <h2>Made for skimming</h2>
+            <p>Captions are tidied into paragraphs under the video's chapter headings, with a word count and reading time.</p>
+          </div>
+          <div class="feature">
+            <h2>Jump to any moment</h2>
+            <p>Click any line or timestamp and the video jumps there. The line being spoken is highlighted as it plays.</p>
+          </div>
+          <div class="feature">
+            <h2>Search the whole video</h2>
+            <p>Every match is highlighted as you type. Press Enter to step through them.</p>
+          </div>
+          <div class="feature">
+            <h2>Reading view</h2>
+            <p>Open the transcript full width with bigger text, without leaving the video.</p>
+          </div>
+          <div class="feature">
+            <h2>Copy or download</h2>
+            <p>Take the transcript to your notes as text, with or without timestamps.</p>
+          </div>
+          <div class="feature">
+            <h2>Private by design</h2>
+            <p>No account, no analytics, no servers. Nothing about what you watch is collected.</p>
+          </div>
+        </section>
+
+        <img class="shot" src="images/search.jpg" alt="Searching the transcript for the word starter, with matches highlighted." />
+        <img class="shot" src="images/reader.jpg" alt="The full-width reading view of a transcript." />
+
+        <section class="updates" id="updates">
+          <h2>Updates</h2>
+          <p class="lede">Chrome installs new versions automatically. To see which one you have, open <code>chrome://extensions</code>.</p>
+
+          <article class="release">
+            <header>
+              <h3>Version 1.0.0</h3>
+              <span class="release-date">December 2026</span>
+            </header>
+            <p>The first release.</p>
+            <ul>
+              <li>A transcript panel beside every YouTube video with captions, grouped into paragraphs under chapter headings.</li>
+              <li>Click any line to jump the video there, and follow along as it plays.</li>
+              <li>Search, a full-width reading view, and copy or download as text.</li>
+              <li>Choose any caption track the video has, in any language.</li>
+            </ul>
+          </article>
+        </section>
+      </main>
+
+      <footer class="site">
+        <p><a href="privacy.html">Privacy policy</a> · Contact: <a class="contact" href="mailto:{{SUPPORT_EMAIL}}">{{SUPPORT_EMAIL}}</a></p>
+        <p>Caption Reader for YouTube is made by Hinckley Labs. It is an independent project and is not affiliated with, endorsed by, or sponsored by YouTube or Google.</p>
+      </footer>
+    </div>
+  </body>
+</html>
